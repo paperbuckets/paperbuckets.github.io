@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>TRADED!</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<meta property="og:type" content="website"><meta property="og:url" content="https://paperbuckets.github.io/traded/"><meta property="og:title" content="TRADED!: a free basketball game"><meta property="og:description" content="A duel for two: only threes, 6 seconds a turn.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://paperbuckets.github.io/traded/"><meta property="og:title" content="TRADED!: a free basketball game"><meta property="og:description" content="Only threes. 24 seconds for one team, then you get traded.">
 <meta property="og:image" content="https://paperbuckets.github.io/traded/share.jpg"><meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="A paper basketball duel for two players: only threes, 24 seconds each, turns of 6 seconds. With Bo from Paper Buckets.">
+<meta name="description" content="A paper basketball game: only threes, 24 seconds for one team, then you get traded and play 24 seconds for the other. With Bo from Paper Buckets.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" href="lilita-one.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -60,6 +60,7 @@ header{position:absolute;inset:0 0 auto;display:grid;grid-template-columns:1fr a
 .box.duel td{font-size:64px}.box.duel th{font-size:24px}
 #clock{background:var(--navy);border-radius:12px;padding:6px 20px 8px;filter:drop-shadow(0 6px 0 var(--sh));text-align:center}
 #clock b{display:block;min-width:1.2em;font-weight:400;font-size:clamp(58px,12vmin,110px);line-height:1;color:var(--yellow);font-variant-numeric:tabular-nums}
+#clock small{display:block;color:#fff;font-size:clamp(11px,1.9vmin,15px);letter-spacing:.04em;margin-top:2px}
 #clock.hurry{background:var(--red)}#clock.hurry b{color:#fff}
 .bump{animation:bump .25s}
 @keyframes bump{0%{scale:1.25}100%{scale:1}}
@@ -93,10 +94,10 @@ h2{font-size:34px;line-height:1.1}
 <div id="court" tabindex="-1" aria-label="Court. Hold the screen or the space bar, then let go to throw."><div id="world">
 <div id="wall"></div><div id="fans"></div><div id="confetti"></div><div id="vips"></div><div id="mir"><div id="floor"></div><div id="back"></div><div id="bo"></div><div id="dots"></div><div id="balls"></div><div id="hand"></div><div id="front"></div></div><div id="pops"></div>
 </div></div>
-<header><div class="tag" id="score">Points<b>0</b></div><div id="clock" aria-label="Seconds left"><b>24</b></div><div class="tag" id="streak">In a row<b>0</b></div></header>
+<header><div class="tag" id="score">Points<b>0</b></div><div id="clock" aria-label="Seconds left"><b>24</b><small id="date">NOV 8, 1978</small></div><div class="tag" id="streak">In a row<b>0</b></div></header>
 <div id="traded" aria-live="polite"></div>
 <p id="hint" hidden>Hold… and let go!</p>
-<main id="card" class="home"><h1 id="title">TRADED!</h1><p class="sub">A duel for two, only threes! TEAL starts on the right. Every 6 seconds it is the other player's turn. 24 seconds each.</p><div><button class="go" id="go">Play</button></div><p id="best"></p></main>
+<main id="card" class="home"><h1 id="title">TRADED!</h1><p class="sub">Only threes! Score for RED for 24 seconds. Then you get traded and play 24 more for TEAL. Points for both teams count!</p><div><button class="go" id="go">Play</button></div><p id="best"></p></main>
 <button id="mute" aria-pressed="false">Sound on</button>
 </div>
 <script src="game.js"></script>
