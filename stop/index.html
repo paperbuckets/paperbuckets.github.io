@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>STOP HIM!</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:url" content="https://paperbuckets.github.io/stop/"><meta property="og:title" content="STOP HIM!: a free basketball game"><meta property="og:description" content="Every 8 seconds the league makes a new rule to stop you. Score anyway.">
+<meta property="og:image" content="https://paperbuckets.github.io/stop/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="A paper basketball game: 48 seconds, and every 8 seconds the league makes a new rule to stop you. With Bo from Paper Buckets.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" href="lilita-one.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Lilita One";src:url(lilita-one.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--red:#e0573b;--teal:#2c7a77;--yellow:#ffd166;--navy:#3d405b;--cream:#fff4dc;--sh:rgba(59,42,26,.32);--torn:polygon(0 6%,3% 0,97% 4%,100% 0,99% 94%,96% 100%,2% 96%,0 100%)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:#9cc7c4;color:var(--navy);font:18px/1.35 "Lilita One",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+button{font:inherit;color:#fff;border:0;background:var(--navy);min-height:48px;padding:0 20px;border-radius:10px;cursor:pointer;touch-action:manipulation;filter:drop-shadow(0 5px 0 var(--sh))}
+button:active{translate:0 3px}
+:focus-visible{outline:4px solid var(--navy);outline-offset:3px}
+h1,h2,p{margin:0;font-weight:400}
+#app{position:relative;height:100vh;height:100dvh;overflow:hidden}
+#court{position:absolute;inset:0;overflow:hidden;touch-action:none;outline:none}
+#world{position:absolute;left:0;top:0;width:1000px;height:1000px;transform-origin:0 0;pointer-events:none}
+#world svg{display:block;width:100%;height:100%;overflow:visible}
+#world>div{position:absolute;left:0;top:0}
+#wall,#fans,#floor,#pole,#tape,#nodunk,#back,#front,#mir{width:1000px;height:1000px}
+#mir{position:absolute;left:0;top:0;transform-origin:0 0}#mir>div{position:absolute;left:0;top:0}
+#app{--team:#e0573b;--hoop:#e0573b}
+#back,#front,#balls .ball,#hand,.dot{will-change:transform}
+#bo{left:0!important;top:462px!important;width:360px;height:468px;transform-origin:50% 100%}
+.ball,#hand{position:absolute;left:0;top:0;width:79px;height:79px}
+.ball{transition:opacity .25s}
+.dot{position:absolute;left:0;top:0;border-radius:50%;background:#fffaf0;border:5px solid var(--navy)}
+#pops{width:1000px}
+.pop{position:absolute;translate:-50% -50%;white-space:nowrap;padding:.1em .42em;font-size:calc(62px*var(--z,1));line-height:1.1;background:var(--cream);clip-path:var(--torn);rotate:-4deg;animation:pop .95s both}
+.pop.big{background:none;clip-path:none;color:#fff;font-size:calc(104px*var(--z,1));text-shadow:0 6px 0 var(--navy),4px 0 0 var(--navy),-4px 0 0 var(--navy),0 -4px 0 var(--navy);rotate:3deg}
+.pop.red{background:var(--red);color:#fff}.pop.teal{background:var(--teal);color:#fff}
+#traded{position:absolute;left:50%;top:30%;z-index:2;translate:-50% 0;rotate:-3deg;padding:10px 30px 14px;color:#fff;clip-path:var(--torn);text-align:center;font-size:clamp(46px,11vmin,96px);line-height:1;pointer-events:none;opacity:0;filter:drop-shadow(0 6px 0 var(--sh))}#traded small{display:block;font-size:.36em;margin-top:6px}#traded.t0{background:var(--red)}#traded.t1{background:var(--teal)}#traded.show{animation:pop 1s both}
+.box{margin:12px auto 0;border-collapse:collapse;font-size:20px}.box caption{font-size:16px}.box th,.box td{padding:4px 12px}.box td{font-size:34px;line-height:1}.box .c0{color:#c5432a}.box .c1{color:#2c7a77}
+@keyframes pop{0%{scale:1.8;opacity:0}15%{scale:1;opacity:1}75%{scale:1;opacity:1}100%{scale:.9;opacity:0}}
+.row{position:absolute;width:2600px;height:286px}
+.vip{position:absolute;width:260px;height:320px}
+.vip svg{position:absolute;inset:0;will-change:opacity}
+.vip svg+svg,.vip.b svg{opacity:0}.vip.b svg+svg{opacity:1}
+.lv5 .stand{animation:stand 2.6s both}
+.lv5 .grab{animation:grab 2.6s both}
+@keyframes stand{0%,6%{transform:none}16%{transform:translateY(-150px)}22%,38%,54%,70%{transform:translateY(-118px)}30%,46%,62%{transform:translateY(-150px)}88%{transform:translateY(-118px)}100%{transform:none}}
+@keyframes grab{0%,8%{transform:none}14%,90%{transform:translateY(-34px)}24%,44%,64%{transform:translate(-9px,-34px)}34%,54%,74%{transform:translate(9px,-34px)}100%{transform:none}}
+@keyframes jump{0%,100%{transform:none;animation-timing-function:ease-out}50%{transform:translateY(var(--h));animation-timing-function:ease-in}}
+#confetti i{position:absolute;width:30px;height:20px;animation:fall 2s linear both}
+@keyframes fall{100%{transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+.sway #net{animation:sway .45s;transform-origin:761px 434px}
+@keyframes sway{30%{transform:scale(.86,1.22)}65%{transform:scale(1.06,.92)}}
+
+header{position:absolute;inset:0 0 auto;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:start;padding:12px 14px;pointer-events:none;z-index:2}
+.tag{justify-self:start;background:var(--cream);clip-path:var(--torn);padding:8px 18px;font-size:clamp(15px,2.4vmin,20px);line-height:1.1;text-align:center}
+.tag b{display:block;font-weight:400;font-size:clamp(30px,6vmin,52px)}
+#streak{justify-self:end}
+#streak.hot{background:var(--yellow)}
+.tag.on{color:#fff;scale:1.08}.tag.p0.on{background:var(--red)}.tag.p1.on{background:#2c7a77}
+.box.duel td{font-size:64px}.box.duel th{font-size:24px}
+.box.rules td{font-size:20px;padding:2px 10px;text-align:right}.box.rules td.y{color:#c5432a}.box.rules td.r{text-align:left}.box.rules td:last-child{font-size:26px}
+#traded{max-width:calc(100% - 28px)}#traded small{text-wrap:balance}
+#clock{background:var(--navy);border-radius:12px;padding:6px 20px 8px;filter:drop-shadow(0 6px 0 var(--sh));text-align:center}
+#clock b{display:block;min-width:1.2em;font-weight:400;font-size:clamp(40px,8.5vmin,80px);line-height:1;color:var(--yellow);font-variant-numeric:tabular-nums}
+#clock small{display:block;color:#fff;font-size:clamp(16px,3vmin,26px);letter-spacing:.04em;margin-top:2px;font-variant-numeric:tabular-nums}
+#clock.hurry{background:var(--red)}#clock.hurry b{color:#fff}
+.bump{animation:bump .25s}
+@keyframes bump{0%{scale:1.25}100%{scale:1}}
+#app:not([data-mode=play]) header{visibility:hidden}
+#mute{position:absolute;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:4;font-size:16px;padding:0 14px;min-height:44px}
+#hint{position:absolute;left:50%;bottom:max(76px,9%);translate:-50% 0;rotate:-1.5deg;z-index:2;width:max-content;max-width:calc(100% - 28px);padding:10px 26px;background:var(--cream);clip-path:var(--torn);font-size:clamp(20px,3.4vmin,32px);text-align:center;pointer-events:none}
+
+#card{position:absolute;z-index:3;left:50%;top:50%;translate:-50% -50%;width:min(560px,calc(100% - 28px));max-height:calc(100% - 24px);overflow:auto;padding:24px;background:var(--cream);border-radius:8px;box-shadow:0 10px 0 var(--sh);text-align:center}
+#card.home{top:5%;translate:-50% 0;background:none;box-shadow:none;overflow:visible;padding:0;width:min(760px,calc(100% - 28px))}
+#card.in{animation:drop .4s cubic-bezier(.2,.9,.3,1.25)}
+@keyframes drop{0%{transform:translateY(-60px);opacity:0}}
+#title{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;font-size:clamp(40px,10.5vmin,84px);line-height:1}
+#title span{display:flex;gap:5px}
+#title i{font-style:normal;padding:.1em .16em .14em;min-width:.8em;border-radius:6px;box-shadow:0 6px 0 var(--sh)}
+.sub{display:inline-block;text-wrap:balance;margin:22px 0 18px;padding:9px 24px;background:var(--cream);clip-path:var(--torn);font-size:clamp(18px,3vmin,26px);rotate:-1deg}
+.go{background:var(--red);font-size:28px;min-height:64px;padding:0 44px}
+#best{margin-top:14px;font-size:20px}
+.face{width:118px;height:150px;margin:0 auto 2px}.face svg{display:block;width:100%;height:100%;overflow:visible}
+h2{font-size:34px;line-height:1.1}
+.pts{font-size:26px;line-height:1.1;margin:4px 0 10px}.pts b{font-weight:400;font-size:84px;line-height:1;color:#c5432a}
+.stat{font-size:17px;margin-top:8px}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:20px}
+.btns button{min-height:60px}
+@media(max-height:480px){
+#card:not(.home){width:min(720px,calc(100% - 28px));display:grid;grid-template-columns:130px 1fr;gap:0 18px;align-items:center;padding:14px 20px}
+.btns{grid-column:1/-1;margin-top:10px}.btns button{min-height:48px}.pts b{font-size:56px}h2{font-size:26px}.stat{margin-top:3px}.sub{margin:12px 0 10px}.go{min-height:52px;padding:0 28px}}
+@media(prefers-reduced-motion:reduce){.row,.bump,.sway #net,#card.in{animation:none!important}#confetti{display:none}}
+</style></head><body>
+<div id="app" data-mode="home">
+<div id="defs"></div>
+<div id="court" tabindex="-1" aria-label="Court. Hold the screen or the space bar, then let go to throw."><div id="world">
+<div id="wall"></div><div id="fans"></div><div id="confetti"></div><div id="vips"></div><div id="mir"><div id="floor"></div><div id="tape"></div><div id="nodunk"></div><div id="pole"></div><div id="back"></div><div id="bo"></div><div id="dots"></div><div id="balls"></div><div id="hand"></div><div id="front"></div></div><div id="pops"></div>
+</div></div>
+<header><div class="tag" id="score">Points<b>0</b></div><div id="clock" aria-label="Year and seconds left"><b>1950</b><small id="date">48 s</small></div><div class="tag" id="streak">New rules<b>0</b></div></header>
+<div id="traded" aria-live="polite"></div>
+<p id="hint" hidden>Hold… and let go!</p>
+<main id="card" class="home"><h1 id="title">STOP HIM!</h1><p class="sub">You are too good. Every 8 seconds, the league makes a new rule to stop you. Score anyway!</p><div><button class="go" id="go">Play</button></div><p id="best"></p></main>
+<button id="mute" aria-pressed="false">Sound on</button>
+</div>
+<script src="game.js"></script>
+</body></html>
